@@ -1,0 +1,85 @@
+/* Sidebar Container - Matches User Sidebar Structure */
+.admin-sidebar-container {
+    width: 260px;
+    height: 100vh;
+    background: #000000; /* Black background to match ADMIN[SYSTEM] login */
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    border-right: 1px solid #222;
+}
+
+/* Brand Section */
+.sidebar-brand {
+    padding: 40px 30px;
+    border-bottom: 1px solid #111;
+}
+
+.sidebar-brand h2 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* Navigation Links */
+.sidebar-nav {
+    flex: 1;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-item {
+    padding: 14px 30px;
+    color: #888; /* Grayed out when not active */
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+/* Hover and Active states - Matches User Dashboard Logic */
+.nav-item:hover {
+    background: #111;
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background: #111;
+    color: #ffffff;
+    border-left: 4px solid #ffffff; /* White indicator for Admin */
+}
+
+/* Sidebar Footer (Logout/Actions) */
+.sidebar-footer {
+    padding: 30px;
+    border-top: 1px solid #111;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #440000; /* Subtle red border for danger */
+    color: #ff4444;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ff4444;
+    color: #ffffff;
+}

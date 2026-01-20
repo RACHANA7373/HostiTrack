@@ -1,0 +1,73 @@
+/* Sidebar.css */
+
+.sidebar {
+  width: 250px;
+  background-color: #ffffff; /* Clean white background */
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  position: fixed; /* Keeps sidebar fixed on the left */
+  height: 100vh;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+}
+
+.sidebar-header {
+  margin-bottom: 40px;
+}
+
+.brand {
+  color: #1e293b;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.welcome-text {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.menu-link {
+  text-decoration: none;
+  color: #475569;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Style for the link when it is clicked/active */
+.menu-link:hover, .menu-link.active {
+  background-color: #f1f5f9;
+  color: #4f46e5; /* Indigo color for professional look */
+}
+
+.logout-button {
+  background-color: #fff1f2;
+  color: #be123c;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+  margin-top: auto; /* Pushes button to the bottom */
+}
+
+.logout-button:hover {
+  background-color: #ffe4e6;
+}

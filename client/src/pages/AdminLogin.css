@@ -1,0 +1,79 @@
+.login-screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f7f6; /* Matching dashboard bg */
+}
+
+.login-panel {
+    background: #ffffff;
+    width: 400px;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.login-branding h1 {
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0;
+    color: #111;
+    letter-spacing: 1px;
+}
+
+.login-branding span {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.login-form { margin-top: 40px; text-align: left; }
+
+.input-group { margin-bottom: 25px; }
+
+.input-group label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #bbb;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #fdfdfd;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus { border-color: #111; }
+
+.login-error {
+    color: #e11d48;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.login-submit-btn {
+    width: 100%;
+    background: #111; /* Matching sidebar color */
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background 0.2s;
+}
+
+.login-submit-btn:hover { background: #333; }

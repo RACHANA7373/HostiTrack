@@ -1,0 +1,146 @@
+*{
+    box-sizing: border-box;
+}
+
+.app-layout {
+    display: flex !important; /* Forces sidebar and content to stay in a row */
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+}
+
+.dashboard-content {
+    margin-left: 0 !important;
+    padding-left: 0 !important; /* Removes the white space you highlighted */
+    flex: 1 !important;
+}
+
+
+.admin-sidebar {
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0; 
+    height: 100vh; 
+}
+
+.hub-header, 
+.metrics-row, 
+.insights-row, 
+.table-container {
+    margin-left: 25px; 
+}
+
+
+.metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.stat-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-top: 5px solid #ccc;
+}
+
+/* Dynamic Colors for Box 1, 2, and 3 */
+.stat-box.workload { border-top-color: #3b82f6; } /* Blue */
+.stat-box.efficiency { border-top-color: #10b981; } /* Green */
+.stat-box.alerts { border-top-color: #ef4444; } /* Red */
+
+.stat-box label { font-size: 11px; font-weight: 800; color: #a0aec0; letter-spacing: 1px; }
+.stat-box .val { font-size: 32px; font-weight: 900; color: #2d3748; margin-top: 8px; }
+
+/* --- Row 2: Operational Insights & Notice --- */
+.insights-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.glass-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.notice-card {
+    background: #fffaf0;
+    border-left: 4px solid #ed8936;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #4a5568;
+    margin-top: 10px;
+}
+
+/* --- Row 3: Professional Table --- */
+.table-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.executive-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+}
+
+.executive-table th { 
+    text-align: left; 
+    padding: 12px; 
+    color: #cbd5e0; 
+    font-size: 11px; 
+    border-bottom: 2px solid #f7fafc; 
+    text-transform: uppercase; 
+}
+
+.executive-table td { 
+    padding: 15px 12px; 
+    border-bottom: 1px solid #f7fafc; 
+    font-size: 14px; 
+    color: #4a5568; 
+}
+
+/* Special Text Formatting */
+.red-text { color: #e53e3e; font-weight: 800; }
+.bold { font-weight: 700; }
+
+.badge { 
+    padding: 4px 8px; 
+    border-radius: 4px; 
+    font-size: 10px; 
+    font-weight: 700; 
+    text-transform: uppercase;
+}
+
+.badge.high { background: #fed7d7; color: #9b2c2c; }
+
+/* Export Button */
+.export-btn {
+    float: right;
+    margin-top: 20px;
+    background: #2d3748;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.export-btn:hover {
+    background: #1a202c;
+}

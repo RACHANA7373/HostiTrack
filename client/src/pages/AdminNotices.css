@@ -1,0 +1,96 @@
+.notice-container {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Forces content to stay at top */
+}
+
+.notice-header {
+    border-bottom: 2px solid #000;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.notice-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Form slightly wider than history list */
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.notice-card {
+    background: #ffffff;
+    padding: 30px;
+    position: relative;
+    border: none; /* Remove standard border */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    
+    /* The Unique Border: Perforated/Jagged bottom edge */
+    mask-image: radial-gradient(circle at 10px 100%, transparent 10px, white 10px);
+    mask-size: 20px 100%;
+    background-color: white;
+}
+
+.notice-card.form-section {
+    border-top: 4px solid #3b82f6; 
+    border-radius: 0 0 15px 15px;
+}
+
+.section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 20px;
+    border-left: 5px solid #000;
+    padding-left: 10px;
+}
+
+/* Form Inputs */
+.form-section input, .form-section select, .form-section textarea {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    font-family: inherit;
+    outline: none;
+    border-radius: 10px;
+}
+
+.form-section textarea { height: 140px; resize: none; }
+
+.btn-broadcast {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+}
+
+/* History Ledger */
+.notice-log-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.log-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.tag {
+    font-size: 9px;
+    font-weight: 900;
+    padding: 2px 8px;
+    text-transform: uppercase;
+    background: #000;
+    color: #fff;
+}
+
+.log-date { font-size: 11px; color: #777; }
+.log-title { font-size: 14px; font-weight: 800; text-transform: uppercase; margin-bottom: 5px; }
+.log-body { font-size: 12px; color: #444; line-height: 1.4; }

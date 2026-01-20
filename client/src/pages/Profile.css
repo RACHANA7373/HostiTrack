@@ -1,0 +1,191 @@
+/* This ensures the sidebar and profile are side-by-side */
+.dashboard-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Updated Profile Container to prevent hiding behind sidebar */
+.profile-container {
+    padding: 60px;
+    background-color: #ffffff;
+    flex-grow: 1; /* Takes up all remaining space next to sidebar */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers the content horizontally */
+    overflow-y: auto;
+    margin-left: 150px;
+}
+
+.profile-header {
+    width: 100%;
+    max-width: 1000px; /* Aligns with your grid width */
+    margin-bottom: 50px;
+    text-align: left;
+}
+
+.profile-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    letter-spacing: -0.5px;
+}
+
+.profile-header p {
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    width: 100%;
+    max-width: 1000px; /* Keeps the profile centered in a neat block */
+}
+
+/* IDENTITY PANEL */
+.identity-panel {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    height: fit-content;
+}
+
+.avatar-square {
+    width: 100px;
+    height: 100px;
+    background: #111827;
+    color: #fff;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 500;
+    border-radius: 4px;
+}
+
+.identity-text h2 {
+    font-size: 20px;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.role-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #4b5563;
+    background: #e5e7eb;
+    padding: 4px 10px;
+    border-radius: 2px;
+}
+
+/* DETAILS PANEL */
+.details-panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px 0;
+    background: #ffffff;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 32px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row .label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+}
+
+.detail-row .value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.loading-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    font-weight: 500;
+    color: #6b7280;
+}
+.security-panel {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+    width: 60vw;
+}
+
+.security-panel h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4a5568;
+    margin-bottom: 20px;
+}
+
+.input-group-modern {
+    margin-bottom: 20px;
+}
+
+.input-group-modern label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #a0aec0;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.input-group-modern input {
+    width: 100%;
+    padding: 12px 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.input-group-modern input:focus {
+    border-color: #cbd5e0;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.btn-update-pass {
+    width: 100%;
+    padding: 14px;
+    background: #1a202c; /* Deep slate to match Admin Sidebar */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-update-pass:hover {
+    background: #2d3748;
+}
