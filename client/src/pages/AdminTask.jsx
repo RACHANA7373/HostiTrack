@@ -5,22 +5,29 @@ import './AdminTask.css';
 
 const AdminTask = () => {
     const [tasks, setTasks] = useState([]);
-    const [selectedImg, setSelectedImg] = useState(null); // For the modal
+    const [selectedImg, setSelectedImg] = useState(null); 
 
     const fetchTasks = async () => {
-        const res = await axios.get('http://localhost:5000/api/admin/tasks');
-        if (res.data.success) setTasks(res.data.tasks);
+        try {
+            const res = await axios.get('http://localhost:5000/api/admin/tasks');
+            if (res.data.success) setTasks(res.data.tasks);
+        } catch (err) {
+            console.error("Fetch failed", err);
+        }
     };
 
     useEffect(() => { fetchTasks(); }, []);
 
     const handleAction = async (id, newStatus, staffName) => {
         try {
-            await axios.put(`http://localhost:5000/api/admin/update-task/${id}`, {
+            const res = await axios.put(`http://localhost:5000/api/admin/update-task/${id}`, {
                 status: newStatus,
                 assigned_staff: staffName
             });
-            fetchTasks();
+            if (res.data.success) {
+                // Refresh list; tasks with 'Completed' status will be filtered out
+                fetchTasks();
+            }
         } catch (err) {
             alert("SQL Update Failed");
         }
@@ -38,14 +45,15 @@ const AdminTask = () => {
                                 <th>Ref ID</th>
                                 <th>Resident</th>
                                 <th>Room</th>
-                                <th>Evidence</th> {/* NEW COLUMN */}
+                                <th>Evidence</th>
                                 <th>Status</th>
                                 <th>Staff</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {tasks.map(task => (
+                            {/* FILTER: Only show tasks that are NOT 'Completed' */}
+                            {tasks.filter(t => t.status !== 'Completed').map(task => (
                                 <tr key={task.id}>
                                     <td>{task.id}</td>
                                     <td>{task.student_name}</td>
@@ -53,14 +61,12 @@ const AdminTask = () => {
                                     <td>
                                         {task.image_path ? (
                                             <img 
-                                                src={`http://localhost:5000${task.image_path}`} 
+                                                src={task.image_path}
                                                 alt="Issue"
                                                 className="task-thumbnail"
-                                                onClick={() => setSelectedImg(`http://localhost:5000${task.image_path}`)}
+                                                onClick={() => setSelectedImg(task.image_path)}
                                             />
-                                        ) : (
-                                            <span className="no-img">No Image</span>
-                                        )}
+                                        ) : <span className="no-img">No Image</span>}
                                     </td>
                                     <td className="status-text">{task.status}</td>
                                     <td>
@@ -80,8 +86,7 @@ const AdminTask = () => {
                         </tbody>
                     </table>
                 </div>
-
-                {/* IMAGE MODAL - SHOWS ON CLICK */}
+                
                 {selectedImg && (
                     <div className="img-modal-overlay" onClick={() => setSelectedImg(null)}>
                         <div className="img-modal-content">

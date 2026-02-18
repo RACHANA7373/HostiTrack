@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
+
 import axios from 'axios';
 import AdminSidebar from './AdminSidebar';
+
 import './AdminSettings.css';
 
 const AdminSettings = () => {
     const [passData, setPassData] = useState({ current: '', next: '' });
     const [sysData, setSysData] = useState({ contact: '', hostel: '' });
     
-    const admin = JSON.parse(localStorage.getItem('user')) || {
+    const admin = JSON.parse(sessionStorage.getItem('user')) || {
         name: 'Administrator',
         email: 'admin@institution.com'
     };

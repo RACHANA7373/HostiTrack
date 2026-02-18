@@ -2,7 +2,7 @@
     display: flex;
     width: 100%;
     min-height: 100vh;
-    align-items: flex-start; /* Keeps sidebar and content at the top */
+    align-items: flex-start;
 }
 
 .registry-container {
@@ -10,7 +10,7 @@
     padding: 50px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; /* Forces content to start at the top */
+    justify-content: flex-start; 
 }
 
 .registry-header {

@@ -5,7 +5,7 @@ import './AdminSidebar.css'
 const AdminSidebar = () => {
     const navigate = useNavigate();
     const hangellogout = () =>{
-        localStorage.removeItem('user');
+        sessionStorage.removeItem('user');
         navigate('/admin-login',{replace: true});
     }
 

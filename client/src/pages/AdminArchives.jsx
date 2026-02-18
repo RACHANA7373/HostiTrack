@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+
 import axios from 'axios';
 import AdminSidebar from './AdminSidebar';
+
 import './AdminTask.css'; 
 
 const AdminArchives = () => {
@@ -17,13 +19,15 @@ const AdminArchives = () => {
         fetchArchives();
     }, []);
 
-    // Filter logic for searching by Room or Student
+    
     const filteredArchives = archives.filter(item => 
+
         item.student_name.toLowerCase().includes(search.toLowerCase()) ||
         item.room_number.includes(search)
     );
 
     return (
+
         <div className="admin-layout">
             <AdminSidebar />
             <main className="task-manager-container">
@@ -35,7 +39,7 @@ const AdminArchives = () => {
                     <div className="search-block">
                         <input 
                             type="text" 
-                            placeholder="Search Room / Student..." 
+                            placeholder="Search" 
                             className="admin-search"
                             onChange={(e) => setSearch(e.target.value)}
                         />

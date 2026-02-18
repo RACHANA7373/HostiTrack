@@ -1,6 +1,19 @@
-.dashboard-layout { display: flex; background: #fcfcfd; justify-content: center;}
-.dashboard-content1 { margin-left: 250px; flex: 1; padding: 40px; }
-.content-inner { max-width: 1200px; margin: 0 auto; }
+.dashboard-layout { 
+    display: flex; 
+    background: #fcfcfd; 
+    justify-content: center;
+}
+
+.dashboard-content1 { 
+    margin-left: 250px; 
+    flex: 1; 
+    padding: 40px; 
+}
+
+.content-inner { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
 
 .date-pill {
   background: #eef2ff;
@@ -12,10 +25,20 @@
   text-transform: uppercase;
 }
 
-.welcome-section h1 { font-size: 32px; color: #111827; margin-top: 12px; }
+.welcome-section h1 { 
+    font-size: 32px; 
+    color: #111827; 
+    margin-top: 12px; 
+}
 
-/* Insight Tiles */
-.insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+
+.insight-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 24px; 
+    margin-top: 40px; 
+}
+
 .insight-card {
   background: white;
   padding: 30px;
@@ -23,29 +46,91 @@
   border: 1px solid #f1f5f9;
   box-shadow: 0 4px 12px rgba(0,0,0,0.02);
 }
-.insight-card.indigo { border-top: 4px solid #6366f1; }
-.insight-card.emerald { border-top: 4px solid #10b981; }
-.insight-card.amber { border-top: 4px solid #f59e0b; }
 
-.label { color: #64748b; font-size: 14px; font-weight: 500; }
-.value { font-size: 36px; margin-top: 8px; color: #1e293b; }
-
-/* Dashboard Main Grid */
-.dashboard-main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; margin-top: 48px; }
-
-/* Timeline styling */
-.activity-panel, .notice-panel { background: white; padding: 32px; border-radius: 24px; border: 1px solid #f1f5f9; }
-.timeline { margin-top: 24px; border-left: 2px solid #f1f5f9; padding-left: 24px; }
-.timeline-item { position: relative; margin-bottom: 30px; }
-.time-marker { 
-  position: absolute; left: -31px; top: 5px; 
-  width: 12px; height: 12px; border-radius: 50%; background: #cbd5e1; 
+.insight-card.indigo { 
+    border-top: 4px solid #6366f1; 
 }
-.time-marker.active { background: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2); }
-.time-title { font-weight: 600; color: #334155; margin: 0; }
-.time-meta { font-size: 12px; color: #94a3b8; }
 
-.notice-box { background: #f8fafc; padding: 20px; border-radius: 12px; color: #475569; font-size: 14px; line-height: 1.6; }
+.insight-card.emerald { 
+    border-top: 4px solid #10b981; 
+}
+
+.insight-card.amber { 
+    border-top: 4px solid #f59e0b; 
+}
+
+.label { 
+    color: #64748b; 
+    font-size: 14px; 
+    font-weight: 500; 
+}
+
+.value { 
+    font-size: 36px; 
+    margin-top: 8px; 
+    color: #1e293b; 
+}
+
+
+.dashboard-main-grid { 
+    display: grid; 
+    grid-template-columns: 2fr 1fr; 
+    gap: 32px; 
+    margin-top: 48px; 
+}
+
+
+.activity-panel, .notice-panel { 
+    background: white; 
+    padding: 32px; 
+    border-radius: 24px; 
+    border: 1px solid #f1f5f9; 
+}
+
+.timeline { 
+    margin-top: 24px; 
+    border-left: 2px solid #f1f5f9; 
+    padding-left: 24px; 
+}
+
+.timeline-item { 
+    position: relative; 
+    margin-bottom: 30px; 
+}
+
+.time-marker { 
+  position: absolute; 
+  left: -31px; top: 5px; 
+  width: 12px; 
+  height: 12px; 
+  border-radius: 50%; 
+  background: #cbd5e1; 
+}
+
+.time-marker.active { 
+    background: #6366f1; 
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2); 
+}
+
+.time-title { 
+    font-weight: 600; 
+    color: #334155; 
+    margin: 0; 
+}
+
+.time-meta { 
+    font-size: 12px; 
+    color: #94a3b8; 
+}
+
+.notice-box { 
+    background: #f8fafc; 
+    padding: 20px; 
+    border-radius: 12px; 
+    color: #475569; 
+    font-size: 14px; 
+    line-height: 1.6; 
+}
 
 .side-panels {
     display: flex;
@@ -57,16 +142,16 @@
     background: #ffffff;
     padding: 24px;
     border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.03); /* Soft, modern shadow */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.03);
     border: 1px solid #edf2f7;
 }
 
 .contact-box {
     margin-top: 15px;
     padding: 20px;
-    background: #f8fafc; /* Light slate gray background */
+    background: #f8fafc;
     border-radius: 12px;
-    border-left: 4px solid #4a5568; /* Solid slate accent line */
+    border-left: 4px solid #4a5568; 
 }
 
 .contact-label {

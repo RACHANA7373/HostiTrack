@@ -14,19 +14,39 @@
   min-height: 80vh;
 }
 
-/* Left Side Styling */
+
 .form-info-side {
   flex: 1.2;
   padding: 60px;
 }
 
-.header-stack h1 { font-size: 32px; font-weight: 800; color: #0f172a; }
-.header-stack p { color: #64748b; margin-top: 8px; }
+.header-stack h1 { 
+  font-size: 32px; 
+  font-weight: 800; 
+  color: #0f172a; 
+}
 
-.input-stack { margin-top: 40px; }
-.custom-input-group { margin-bottom: 24px; display: flex; flex-direction: column; }
+.header-stack p { 
+  color: #64748b; 
+  margin-top: 8px; 
+}
 
-.custom-input-group label { font-weight: 600; font-size: 14px; margin-bottom: 10px; color: #334155; }
+.input-stack { 
+  margin-top: 40px; 
+}
+
+.custom-input-group { 
+  margin-bottom: 24px; 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.custom-input-group label { 
+  font-weight: 600; 
+  font-size: 14px; 
+  margin-bottom: 10px; 
+  color: #334155; 
+}
 
 .custom-input-group input, .custom-input-group select, .custom-input-group textarea {
   padding: 16px;
@@ -50,7 +70,7 @@
   box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
 }
 
-/* Right Side Styling - The Image Zone */
+
 .image-upload-side {
   flex: 1;
   background: #f1f5f9;

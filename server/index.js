@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
-const db = require('./db'); // This pulls the connection from your db.js
+const db = require('./db'); 
 
 const app = express();
 
@@ -10,11 +10,11 @@ const multer = require('multer');
 const path = require('path');
 
 app.use(cors({
-    origin: 'http://localhost:5173', // Your React URL
+    origin: 'http://localhost:5173', 
     methods: ['GET', 'POST', 'PATCH',"PUT"],
     credentials: true
-})); // Allows React to talk to this server
-app.use(express.json()); // Allows the server to read JSON data
+})); 
+app.use(express.json()); 
 /*
 // 1. Test Route: Open http://localhost:5000 in your browser to see this
 app.get('/', (req, res) => {
@@ -47,9 +47,11 @@ app.post('/api/login', async (request, response) => {
             [email, password]
         );
 
+        console.log("Users fetched from DB:", users);
+
         if (users.length > 0) {
             const user = users[0];
-            // Use 'response' correctly here
+    
             response.json({
                 success: true, 
                 message: "Login Successful", 
@@ -60,7 +62,7 @@ app.post('/api/login', async (request, response) => {
         }
     } catch (err) {
         console.error("Caught Error:", err);
-        // Fix the typo here from 'respsone' to 'response'
+        
         response.status(500).json({ success: false, message: "Server error" });
     }
 });
@@ -75,7 +77,7 @@ app.post('/api/admin/login', async (req, res) => {
         );
 
         if (rows.length > 0) {
-            // Return success and user data to be stored in localStorage
+            
             res.json({ 
                 success: true, 
                 admin: rows[0] 
@@ -106,16 +108,14 @@ const storage = multer.diskStorage({
         cb(null, 'public/uploads'); 
     },
     filename: (req, file, cb) => {
-        // Generates a unique name: 1704812345-myimage.jpg
+    
         cb(null, Date.now() + '-' + file.originalname);
     }
 });
 
 const upload = multer({ storage: storage });
 
-// --- THE POST ROUTE ---
-// 'image' must match the key name used in React's FormData
-// --- THE CORRECTED POST ROUTE ---
+
 app.post('/api/new-request', upload.single('image'), async (req, res) => {
     try {
         const { user_id, room_number, category, description, priority } = req.body;
@@ -123,14 +123,11 @@ app.post('/api/new-request', upload.single('image'), async (req, res) => {
         // Use the filename provided by multer
         const image_path = req.file ? `/uploads/${req.file.filename}` : null;
 
-        // THE FIX: Explicitly naming columns skips 'id' and 'created_at' correctly.
-        // This ensures the data goes into the right "drawer."
         const sql = `INSERT INTO complaints 
                      (user_id, room_number, category, description, priority, image_path, status) 
                      VALUES (?, ?, ?, ?, ?, ?, 'Pending')`;
 
-        // 6 Placeholders for the 6 values we are sending. 
-        // MySQL will fill 'created_at' and 'id' itself.
+        
         await db.query(sql, [
             user_id, 
             room_number, 
@@ -143,7 +140,7 @@ app.post('/api/new-request', upload.single('image'), async (req, res) => {
         res.status(200).json({ success: true, message: "Request submitted successfully!" });
 
     } catch (err) {
-        // This will print the exact MySQL error in your VS Code terminal
+        
         console.error("DATABASE ERROR DETAILS:", err);
         res.status(500).json({ success: false, error: "Internal Server Error" });
     }
@@ -157,7 +154,7 @@ app.post('/api/new-request', upload.single('image'), async (req, res) => {
 app.get('/api/my-history/:userId', async (req, res) => {
     try {
         const { userId } = req.params;
-        // Fetching specific columns for better performance
+        
         const sql = `SELECT id, room_number, category, description, priority, status, image_path, created_at 
                      FROM complaints WHERE user_id = ? ORDER BY created_at DESC`;
         const [rows] = await db.query(sql, [userId]);
@@ -174,7 +171,7 @@ app.get('/api/my-history/:userId', async (req, res) => {
 app.patch('/api/resolve-request/:id', async (req, res) => {
     try {
         const { id } = req.params;
-        // We only allow resolution if it's currently Pending to prevent bypassing Warden work
+        
         const [result] = await db.query(
             "UPDATE complaints SET status = 'Completed' WHERE id = ? AND status = 'Pending'", 
             [id]
@@ -199,8 +196,7 @@ app.patch('/api/resolve-request/:id', async (req, res) => {
 
 
 //message 
-// Get list of active conversations for a student
-// 1. Fetch all complaint rooms for a specific user to select from
+
 app.get('/api/chat-rooms/:userId', async (req, res) => {
     try {
         const { userId } = req.params;
@@ -214,7 +210,7 @@ app.get('/api/chat-rooms/:userId', async (req, res) => {
     }
 });
 
-// 2. Fetch the conversation history for a specific complaint
+// Fetch the conversation history for a specific complaint
 app.get('/api/messages/:complaintId', async (req, res) => {
     try {
         const { complaintId } = req.params;
@@ -230,7 +226,7 @@ app.get('/api/messages/:complaintId', async (req, res) => {
     }
 });
 
-// 3. Send a new message
+// Send a new message
 app.post('/api/messages', async (req, res) => {
     try {
         const { complaint_id, sender_id, message_text } = req.body;
@@ -263,7 +259,7 @@ app.get('/api/profile/:userId',async (request,response) => {
 });
 
 
-//
+
 
 app.get('/api/dashboard-stats/:userId', async (req, res) => {
     try {
@@ -301,7 +297,7 @@ app.get('/api/dashboard-stats/:userId', async (req, res) => {
 //notice
 app.get('/api/latest-notice', async (req, res) => {
     try {
-        // Fetch the single most recent notice added to the table
+        
         const sql = `SELECT content FROM notices ORDER BY created_at DESC LIMIT 1`;
         const [rows] = await db.query(sql);
         
@@ -316,7 +312,7 @@ app.get('/api/latest-notice', async (req, res) => {
 });
 
 
-// 1. Fetch all active complaints for the Warden
+
 app.get('/api/admin/tasks', async (req, res) => {
     try {
         const [rows] = await db.query(`
@@ -350,7 +346,6 @@ app.put('/api/admin/update-task/:id', async (req, res) => {
 
 
 //Admin Archives 
-// Fetch only COMPLETED tasks for Historical Archives
 app.get('/api/admin/archives', async (req, res) => {
     try {
         const [rows] = await db.query(`
@@ -368,10 +363,7 @@ app.get('/api/admin/archives', async (req, res) => {
 });
 
 
-//student details(Resident history)
-
-// Fetch ALL registered residents (role: user)
-// Fetch Residents based on specific identity columns
+//student details
 app.get('/api/admin/registry', async (req, res) => {
     try {
         const [rows] = await db.query(`
@@ -389,7 +381,6 @@ app.get('/api/admin/registry', async (req, res) => {
 
 
 //adminnotice 
-// 1. Fetch all notices for the history ledger
 app.get('/api/admin/notices', async (req, res) => {
     try {
         const [rows] = await db.query("SELECT * FROM notices ORDER BY created_at DESC");
@@ -399,7 +390,7 @@ app.get('/api/admin/notices', async (req, res) => {
     }
 });
 
-// 2. Broadcast a new notice
+
 app.post('/api/admin/notices', async (req, res) => {
     const { title, content, priority } = req.body;
     try {
@@ -415,7 +406,6 @@ app.post('/api/admin/notices', async (req, res) => {
 
 
 //system -settings 
-// Get System Settings
 app.get('/api/admin/settings', async (req, res) => {
     try {
         const [rows] = await db.query("SELECT * FROM system_settings WHERE id = 1");
@@ -507,10 +497,8 @@ app.put('/api/user/change-password', async (req, res) => {
 //overview
 app.get('/api/admin/hub-data', async (req, res) => {
     try {
-        // 1. Fetch ALL active tasks for the Pie Chart to ensure it's never blank
         const [allActive] = await db.query("SELECT category FROM complaints WHERE status != 'Completed'");
 
-        // 2. Fetch ONLY overdue tasks for the Table
         const overdueQuery = `
             SELECT id, created_at, priority, assigned_staff, category,
             TIMESTAMPDIFF(MINUTE, created_at, NOW()) AS mins_passed
@@ -522,7 +510,7 @@ app.get('/api/admin/hub-data', async (req, res) => {
         `;
         const [overdueRows] = await db.query(overdueQuery);
 
-        // 3. Efficiency calculation: (Completed / Total) * 100
+        
         const [stats] = await db.query("SELECT COUNT(*) as total, SUM(status='Completed') as done FROM complaints");
         const efficiency = stats[0].total > 0 ? Math.round((stats[0].done / stats[0].total) * 100) : 0;
 

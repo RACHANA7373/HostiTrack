@@ -9,7 +9,7 @@ const AdminNotices = () => {
     const [priority, setPriority] = useState('General');
     const [notices, setNotices] = useState([]);
 
-    // Fetch the list of existing notices from the database
+    
     const fetchNotices = async () => {
         try {
             const res = await axios.get('http://localhost:5000/api/admin/notices');

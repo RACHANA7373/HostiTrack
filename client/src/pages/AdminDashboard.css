@@ -3,7 +3,7 @@
 }
 
 .app-layout {
-    display: flex !important; /* Forces sidebar and content to stay in a row */
+    display: flex !important; 
     margin: 0 !important;
     padding: 0 !important;
     gap: 0 !important;
@@ -13,7 +13,7 @@
 
 .dashboard-content {
     margin-left: 0 !important;
-    padding-left: 0 !important; /* Removes the white space you highlighted */
+    padding-left: 0 !important; 
     flex: 1 !important;
 }
 
@@ -49,15 +49,31 @@
     border-top: 5px solid #ccc;
 }
 
-/* Dynamic Colors for Box 1, 2, and 3 */
-.stat-box.workload { border-top-color: #3b82f6; } /* Blue */
-.stat-box.efficiency { border-top-color: #10b981; } /* Green */
-.stat-box.alerts { border-top-color: #ef4444; } /* Red */
 
-.stat-box label { font-size: 11px; font-weight: 800; color: #a0aec0; letter-spacing: 1px; }
-.stat-box .val { font-size: 32px; font-weight: 900; color: #2d3748; margin-top: 8px; }
+.stat-box.workload { 
+    border-top-color: #3b82f6; 
+} 
+.stat-box.efficiency { 
+    border-top-color: #10b981; 
+} 
+.stat-box.alerts { 
+    border-top-color: #ef4444; 
+} 
 
-/* --- Row 2: Operational Insights & Notice --- */
+.stat-box label { 
+    font-size: 11px; 
+    font-weight: 800; 
+    color: #a0aec0; 
+    letter-spacing: 1px; 
+}
+.stat-box .val { 
+    font-size: 32px; 
+    font-weight: 900; 
+    color: #2d3748; 
+    margin-top: 8px; 
+}
+
+
 .insights-row {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
@@ -82,7 +98,7 @@
     margin-top: 10px;
 }
 
-/* --- Row 3: Professional Table --- */
+
 .table-container {
     background: white;
     padding: 25px;
@@ -112,7 +128,7 @@
     color: #4a5568; 
 }
 
-/* Special Text Formatting */
+
 .red-text { color: #e53e3e; font-weight: 800; }
 .bold { font-weight: 700; }
 
@@ -126,7 +142,7 @@
 
 .badge.high { background: #fed7d7; color: #9b2c2c; }
 
-/* Export Button */
+
 .export-btn {
     float: right;
     margin-top: 20px;

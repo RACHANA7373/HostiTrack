@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
+
 import axios from 'axios';
+
 import Sidebar from './Sidebar'; 
+
 import './UserDashboard.css';
 
 const UserDashboard = () => {
@@ -9,11 +12,11 @@ const UserDashboard = () => {
     timeline: []
   });
   
-  // New state for Admin Institutional Profile
+ 
   const [systemInfo, setSystemInfo] = useState({ hostel: 'Loading...', contact: 'Loading...' });
   const [notice, setNotice] = useState("Loading current notices...");
   
-  const user = JSON.parse(localStorage.getItem('user'));
+  const user = JSON.parse(sessionStorage.getItem('user')) || {};
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -28,7 +31,7 @@ const UserDashboard = () => {
           setNotice(noticeRes.data.notice.content);
         }
 
-        // FETCH INSTITUTIONAL PROFILE FROM SETTINGS
+        // FETCH INSTITUTIONAL PROFILE
         const systemRes = await axios.get('http://localhost:5000/api/admin/settings');
         if (systemRes.data.success) {
           setSystemInfo({
@@ -57,7 +60,7 @@ const UserDashboard = () => {
           </header>
 
           <div className="insight-grid">
-             {/* Stats cards remain same ... */}
+             {/* Stats cards remain same  */}
              <div className="insight-card indigo">
               <div className="card-info">
                 <span className="label">Active & Processing</span>

@@ -10,9 +10,9 @@ const Login = () => {
 
   
   useEffect(() => {
-    const user = localStorage.getItem('user');
+    const user = sessionStorage.getItem('user');
     if (user) {
-      // Use replace: true to keep the history clean
+      
       navigate('/dashboard', { replace: true });
     }
   }, [navigate]);
@@ -22,14 +22,14 @@ const Login = () => {
     try {
       const res = await axios.post('http://localhost:5000/api/login', { email, password });
       
-      // Check the role inside the user object
+      console.log("Role received from Java:", res.data.user);
       if (res.data.user.role === 'user') {
         alert("Login Successful!");
+
         
-        // Save user data to localStorage
-        localStorage.setItem('user', JSON.stringify(res.data.user));
+        sessionStorage.setItem('user', JSON.stringify(res.data.user));
         
-        // Redirect to dashboard and REPLACE the login entry in history
+        
         navigate('/dashboard', { replace: true }); 
       } else {
         alert("Access Denied: Use the Admin portal.");

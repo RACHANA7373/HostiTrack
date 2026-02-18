@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
+
 import axios from 'axios';
 import Sidebar from './Sidebar';
+
 import './MyHistory.css';
 
 const MyHistory = () => {
     const [complaints, setComplaints] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
     const [loading, setLoading] = useState(true);
-    const user = JSON.parse(localStorage.getItem('user'));
+    const user = JSON.parse(sessionStorage.getItem('user'));
 
     const fetchHistory = async () => {
         try {
@@ -30,7 +32,7 @@ const MyHistory = () => {
                 const res = await axios.patch(`http://localhost:5000/api/resolve-request/${id}`);
                 if (res.data.success) {
                     alert("Status updated.");
-                    fetchHistory(); // Refresh the list
+                    fetchHistory(); 
                 }
             } catch (err) {
                 alert(err.response?.data?.message || "Action failed.");
@@ -72,7 +74,7 @@ const MyHistory = () => {
                             <div key={item.id} className="service-card">
                                 <div className="card-visual">
                                     {item.image_path ? (
-                                        <img src={`http://localhost:5000${item.image_path}`} alt="Proof" />
+                                        <img src={item.image_path} alt="Proof" />
                                     ) : (
                                         <div className="no-visual">No Attachment</div>
                                     )}
@@ -98,7 +100,7 @@ const MyHistory = () => {
                                                 {item.priority} Priority
                                             </span>
                                             
-                                            {/* Intelligent Button: Only shows if Pending */}
+                                            {/* Intelligent Button*/}
                                             {item.status === 'Pending' && (
                                                 <button 
                                                     className="resolve-btn"

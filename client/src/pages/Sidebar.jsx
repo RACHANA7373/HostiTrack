@@ -1,13 +1,15 @@
 import React from 'react';
+
 import { useNavigate, NavLink } from 'react-router-dom';
+
 import './Sidebar.css';
 
 const Sidebar = () => {
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem('user'));
+  const user = JSON.parse(sessionStorage.getItem('user'));
 
   const handleLogout = () => {
-    localStorage.removeItem('user');
+    sessionStorage.removeItem('user');
     navigate('/login', { replace: true });
   };
 
@@ -21,9 +23,13 @@ const Sidebar = () => {
 
       <nav className="menu">
         <NavLink to="/dashboard" className="menu-link">Dashboard</NavLink>
+
         <NavLink to="/new-request" className="menu-link">New Request</NavLink>
+
         <NavLink to="/history" className="menu-link">My History</NavLink>
+
         <NavLink to="/messages" className="menu-link">Messages</NavLink>
+        
         <NavLink to="/profile" className="menu-link">Profile</NavLink>
       </nav>
 

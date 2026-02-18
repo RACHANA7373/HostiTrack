@@ -3,77 +3,115 @@
     padding: 50px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; /* Forces content to stay at top */
+    background: #ededed; /* cleaner light grey */
 }
 
+
 .notice-header {
-    border-bottom: 2px solid #000;
-    padding-bottom: 20px;
-    margin-bottom: 30px;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 18px;
+    margin-bottom: 35px;
 }
+
 
 .notice-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr; /* Form slightly wider than history list */
+    grid-template-columns: 1.2fr 1fr;
     gap: 40px;
     align-items: flex-start;
 }
 
+
 .notice-card {
-    background: #ffffff;
-    padding: 30px;
-    position: relative;
-    border: none; /* Remove standard border */
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    
-    /* The Unique Border: Perforated/Jagged bottom edge */
-    mask-image: radial-gradient(circle at 10px 100%, transparent 10px, white 10px);
-    mask-size: 20px 100%;
-    background-color: white;
+    padding: 32px;
+    border-radius: 16px;
+    background: #f9f9f9;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
 }
+
 
 .notice-card.form-section {
-    border-top: 4px solid #3b82f6; 
-    border-radius: 0 0 15px 15px;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e6e6e6;
 }
+
+
+.notice-card.history-section {
+    background: rgba(30, 30, 30, 0.95);
+    color: #f1f1f1;
+}
+
 
 .section-title {
-    font-size: 13px;
-    text-transform: uppercase;
+    font-size: 12px;
     font-weight: 800;
-    margin-bottom: 20px;
-    border-left: 5px solid #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.form-section .section-title {
+    border-left: 4px solid #cfcfcf;
     padding-left: 10px;
+    color: #f0f0f0;
 }
 
-/* Form Inputs */
-.form-section input, .form-section select, .form-section textarea {
+.history-section .section-title {
+    border-left: 4px solid #9a9a9a;
+    padding-left: 10px;
+    color: #ffffff;
+}
+
+
+.form-section input,
+.form-section select,
+.form-section textarea {
     width: 100%;
-    margin-bottom: 15px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    font-family: inherit;
-    outline: none;
+    margin-bottom: 16px;
+    padding: 14px;
     border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+    color: #f5f5f5;
+    font-size: 13px;
+    outline: none;
 }
 
-.form-section textarea { height: 140px; resize: none; }
+.form-section input::placeholder,
+.form-section textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-section textarea {
+    height: 140px;
+    resize: none;
+}
+
 
 .btn-broadcast {
     width: 100%;
-    background: #000;
-    color: #fff;
+    background: linear-gradient(135deg, #f2f2f2, #cfcfcf);
+    color: #111;
     padding: 15px;
     font-weight: 900;
     text-transform: uppercase;
+    border-radius: 10px;
     border: none;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-/* History Ledger */
+.btn-broadcast:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+
 .notice-log-item {
-    border-bottom: 1px solid #eee;
-    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 16px 0;
 }
 
 .log-meta {
@@ -85,12 +123,28 @@
 .tag {
     font-size: 9px;
     font-weight: 900;
-    padding: 2px 8px;
+    padding: 3px 8px;
     text-transform: uppercase;
-    background: #000;
-    color: #fff;
+    background: rgba(0, 0, 0, 0.8);
+    color: #f0f0f0;
+    border-radius: 4px;
 }
 
-.log-date { font-size: 11px; color: #777; }
-.log-title { font-size: 14px; font-weight: 800; text-transform: uppercase; margin-bottom: 5px; }
-.log-body { font-size: 12px; color: #444; line-height: 1.4; }
+.log-date {
+    font-size: 11px;
+    color: #bfbfbf;
+}
+
+.log-title {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.log-body {
+    font-size: 12px;
+    color: #d6d6d6;
+    line-height: 1.5;
+}

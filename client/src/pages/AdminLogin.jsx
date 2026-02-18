@@ -15,9 +15,9 @@ const AdminLogin = () => {
             const res = await axios.post('http://localhost:5000/api/admin/login', { email, password });
             
             if (res.data.success) {
-                // Stores 'user' to enable logout functionality in Sidebar
-                localStorage.setItem('user', JSON.stringify(res.data.admin));
-                // Navigates to the Hub which was showing layout issues
+                
+                sessionStorage.setItem('user', JSON.stringify(res.data.admin));
+               
                 navigate('/admin-dashboard', { replace: true });
             } else {
                 setError('Access Denied: Invalid Credentials');

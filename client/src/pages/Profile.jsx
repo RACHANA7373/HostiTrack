@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
+
 import axios from 'axios';
 import Sidebar from './Sidebar';
+
 import './Profile.css';
 
 const Profile = () => {
     const [profile, setProfile] = useState(null);
     const [passData, setPassData] = useState({ current: '', next: '' });
-    const user = JSON.parse(localStorage.getItem('user'));
+    const user = JSON.parse(sessionStorage.getItem('user'));
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -81,10 +83,10 @@ const Profile = () => {
 
                     {/* NEW: SECURITY CREDENTIALS PANEL */}
                     <section className="security-panel">
-                        <h3>Security Credentials</h3>
+                        <h3 className="security-title">Security Credentials</h3>
                         <form onSubmit={handlePasswordChange}>
                             <div className="input-group-modern">
-                                <label>Current Password</label>
+                                <label className="lab">Current Password</label>
                                 <input 
                                     type="password" 
                                     value={passData.current}
@@ -94,7 +96,7 @@ const Profile = () => {
                                 />
                             </div>
                             <div className="input-group-modern">
-                                <label>New Secure Password</label>
+                                <label className="lab">New Secure Password</label>
                                 <input 
                                     type="password" 
                                     value={passData.next}

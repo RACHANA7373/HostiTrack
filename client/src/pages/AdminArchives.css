@@ -1,20 +1,29 @@
-/* Add these specific styles to your AdminTasks.css or a new file */
+
 
 .task-table tbody tr:hover {
-    background-color: #fcfcfc; /* Subtle hint of interaction without buttons */
+    background-color: #fcfcfc; 
 }
 
-/* Ensure the header and search are perfectly aligned to the top */
+
 .task-manager-container {
     justify-content: flex-start !important;
     align-items: stretch !important;
 }
 
-/* Institutional Monochrome search bar */
+
 .admin-search {
     border: 2px solid #000;
     padding: 10px 15px;
     font-family: inherit;
     font-weight: 600;
     outline: none;
+}
+
+.search-block{
+    display: flex;
+    justify-content: space-between;
+}
+
+.title-block{
+    margin-bottom: 10px;
 }

@@ -1,7 +1,7 @@
 import React from 'react';
 import {BrowserRouter as Router , Route ,Routes,Navigate} from 'react-router-dom';
 
-import Login from './pages/login';
+import Login from './pages/Login';
 import AdminLogin from './pages/AdminLogin';
 
 import UserDashboard from './pages/UserDashboard';
@@ -28,7 +28,7 @@ import AdminNotices from './pages/AdminNotices';
 import AdminSettings from './pages/AdminSettings';
 
 const ProtectedRoute = ({ children }) => {
-  const user = localStorage.getItem('user');
+  const user = sessionStorage.getItem('user');
   
   
   if (!user) {
@@ -40,8 +40,8 @@ const ProtectedRoute = ({ children }) => {
 
 
 const AdminProtectedRoute = ({ children }) => {
-    const user = JSON.parse(localStorage.getItem('user'));
-    // Redirect if not logged in or not an admin
+    const user = JSON.parse(sessionStorage.getItem('user'));
+    
     if (!user) return <Navigate to="/admin-login" replace />;
     if (user.role !== 'admin') return <Navigate to="/dashboard" replace />;
     return children;
